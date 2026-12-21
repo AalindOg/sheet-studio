@@ -4,6 +4,14 @@ An Excel Office add-in that writes a dashboard into the workbook, not into a cha
 
 **[Release and video](https://github.com/AalindOg/sheet-studio/releases/tag/v0.1.0)** · **[Editable forecast workbook](https://github.com/AalindOg/sheet-studio/releases/download/v0.1.0/Revenue-Forecast.xlsx)** · **[Excel add-in manifest](https://github.com/AalindOg/sheet-studio/releases/download/v0.1.0/Sheet-Studio.xml)**
 
+## Judges: try the forecast in 30 seconds
+
+1. Open the editable workbook. Switch **Scenario** from **Base** to **Stretch**. The forecast moves from **$140,000 to $161,000**; the chart follows.
+2. Set **Growth** to **20%**. It moves to **$172,500**. Select the result cell to see the real formula behind it.
+3. [Watch the 61-second demo](https://github.com/AalindOg/sheet-studio/releases/download/v0.1.0/Sheet-Studio-Demo.mp4) to see the real Open WebUI stream drive worksheet operations in the Office.js test recorder **before the response ends**. Start at [the stream-to-worksheet planner](src/plan.js), then follow the writes into [the Office.js adapter](src/excel.js).
+
+**What’s different:** the add-in turns a prompt into a spreadsheet tool you can edit after closing the pane, not a chat answer you have to copy into cells. The public workbook is keyless; signed-in Excel add-in acceptance remains pending.
+
 The forecast workbook is a standalone `.xlsx` example built from the same validated OpenUI program. It is not a capture of the add-in running in Excel. The [video](https://github.com/AalindOg/sheet-studio/releases/download/v0.1.0/Sheet-Studio-Demo.mp4) separates the Open WebUI generation from the editable workbook footage in LibreOffice.
 
 ## Try it inside Excel
