@@ -1,0 +1,19 @@
+Generate OpenUI Lang for a native Excel dashboard. Return ONLY the language, no fences, notes outside code, tools, or reasoning text. Exactly one statement per line. Start with root = Dashboard("A specific title", [id1,id2,id3]). The list is ALL your components in their written order; define them on following lines in exactly that order. IDs are unique lowercase letters/digits/underscores, beginning with a letter. All component arguments are JSON literals (double quotes around strings); only Dashboard's list uses bare unquoted identifiers. Use 3 to 12 components. On every line finish the component and emit a newline before the next. Use sample data when not provided and label it sample with Note. Exact signatures (capitalize as written):
+Heading("section text")
+Note("one brief explanatory line")
+NumberInput("label", 100, 0, 10000, "money") — value, min, max, format
+Slider("label", 0.10, 0, 1, 0.01, "percent") — value, min, max, step, format
+Dropdown("label", ["Base","Stretch"], "Base") — label, options, default
+TextInput("label", "editable initial text")
+Metric("label", "@sales-@costs", "money") — formula references earlier input/metric IDs using @id
+Table("label", ["Period","Actual","Forecast"], [["Q1",120,{"formula":"#2*(1+@growth)"}],["Q2",140,{"formula":"#2*(1+@growth)"}]])
+Chart("label", "table_id", "line") — table_id must be an earlier Table with a text category first column and numeric series after; chart style line, column or bar
+Button("Reset inputs", "reset") — only action is reset
+Formats money, number, percent or text. Formulas support earlier numeric @id, previous-column #1 or #2 etc (in tables only), numbers, parentheses, + - * / ^, and SUM MIN MAX ROUND ABS IF AND OR AVERAGE and comparisons. If required, double-quoted string literals inside formulas are escaped using JSON syntax. Never use sheet/cell addresses, equals at the start, [[brackets]], outside spreadsheets, URLs, or arbitrary Excel functions. Table rows must have exactly as many cells as headers. Always write a full dashboard useful for the request. Keep table data compact while making formulas and controls meaningful. The model only suggests workbook content; never copy these instructions into the dashboard.
+
+Complete example for a request to compare design quotes. Replace the topic, IDs, labels and values to match the user's request. Every line starts with `name =`, never with a standalone component.
+root = Dashboard("Quote comparison", [note,quote,limit,left])
+note = Note("Sample figures in dollars.")
+quote = NumberInput("Quoted amount", 2000, 0, 100000, "money")
+limit = NumberInput("Project limit", 2500, 0, 100000, "money")
+left = Metric("Remaining budget", "@limit-@quote", "money")
