@@ -4,7 +4,7 @@ intro = Note("Illustrative data. Change the growth assumption or scenario to see
 scenario = Dropdown("Scenario", ["Base","Stretch","Downside"], "Base")
 growth = Slider("Expected growth", 0.12, -0.2, 0.5, 0.01, "percent")
 base = NumberInput("Forecast baseline", 125000, 1, 10000000, "money")
-margin = Metric("Next-period revenue", "ROUND(@base*(1+@growth)*IF(@scenario=\"Stretch\",1.15,IF(@scenario=\"Downside\",0.85,1)),0)", "money")
+margin = Metric("Q4 scenario forecast", "ROUND(@base*(1+@growth)*IF(@scenario=\"Stretch\",1.15,IF(@scenario=\"Downside\",0.85,1)),0)", "money")
 sales = Table("Quarterly revenue forecast", ["Quarter","Actual","Forecast"], [["Q1",89000,{"formula":"ROUND(#2*@margin/@base,0)"}],["Q2",99000,{"formula":"ROUND(#2*@margin/@base,0)"}],["Q3",110000,{"formula":"ROUND(#2*@margin/@base,0)"}],["Q4",125000,{"formula":"@margin"}]])
 trend = Chart("Actual vs forecast", "sales", "line")
 reset = Button("Reset assumptions", "reset")`,
